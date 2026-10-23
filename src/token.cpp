@@ -9,11 +9,11 @@ std::string Token::toString() const {
   if (!literal.has_value()) {
     literalText = "null";
   } else if (literal.type() == typeid(std::string)) {
-    literalText = std::any_cast(literal);
+    literalText = std::any_cast<std::string>(literal);
   } else if (literal.type() == typeid(double)) {
-    literalText = std::to_string(std::any_cast(literal));
+    literalText = std::to_string(std::any_cast<double>(literal));
   } else if (literal.type() == typeid(bool)) {
-    literalText = std::any_cast(literal) ? "true" : "false";
+    literalText = std::any_cast<bool>(literal) ? "true" : "false";
   }
-  return std::to_string(static_cast(type)) + " " + lexeme + " " literalText;
+  return std::to_string(static_cast<int>(type)) + " " + lexeme + " " + literalText;
 }
